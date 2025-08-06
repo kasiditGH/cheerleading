@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบฟอร์มลงทะเบียน | Registration Form</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS หลักจากไฟล์เดิม */
+        body {
+            font-family: 'Kanit', sans-serif; /* ใช้ฟอนต์ใหม่ที่อ่านง่าย */
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f4f8; /* สีพื้นหลังใหม่ */
+            color: #333;
+        }
+        .container {
+            max-width: 1000px; /* ขยายความกว้าง */
+            margin: auto;
+            background: #fff;
+            padding: 40px; /* เพิ่ม padding */
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            color: #1a237e; /* สีน้ำเงินเข้ม */
+            border-bottom: 3px solid #e0e0e0;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #444;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        select {
+            width: calc(100% - 22px);
+            padding: 14px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="date"]:focus,
+        select:focus {
+            border-color: #3f51b5; /* Highlight สีน้ำเงิน */
+            box-shadow: 0 0 8px rgba(63, 81, 181, 0.2);
+            outline: none;
+        }
+        .disabled-field {
+            background-color: #e9ecef !important;
+            cursor: not-allowed !important;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-group.sub-group {
+            background-color: #f7f7f7;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px dashed #e0e0e0;
+        }
+        .section {
+            border: 1px solid #e0e0e0;
+            padding: 30px;
+            margin-bottom: 40px;
+            border-radius: 12px;
+            background-color: #ffffff;
+        }
+        .section.disabled-section {
+            opacity: 0.6;
+            pointer-events: none;
+            background-color: #f8f8f8;
+        }
+        .radio-group label {
+            display: inline-block;
+            margin-right: 30px;
+            font-weight: normal;
+        }
+       
+        /* สไตล์ใหม่สำหรับรายการแข่งขัน */
+        .competition-list {
+            margin-top: 20px;
+        }
+        .competition-day {
+            margin-bottom: 30px;
+            padding: 25px;
+            background-color: #fafafa;
+            border-radius: 12px;
+            border: 1px solid #e5e5e5;
+        }
+        .competition-day h3 {
+            color: #3f51b5;
+            font-size: 1.5em;
+            margin-top: 0;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .division-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .division-card {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .division-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+        }
+        .division-card h4 {
+            margin: 0 0 10px 0;
+            font-size: 1.2em;
+            color: #1a237e;
+        }
+        .division-card p {
+            margin: 0;
+            color: #666;
+        }
+        .division-card .checkbox-container {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .division-card .selection-controls {
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .division-card .selection-controls > div {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+        .division-card input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #3f51b5;
+            flex-shrink: 0;
+        }
+        .division-card .age-select {
+            padding: 5px;
+            border-radius: 5px;
+            font-family: 'Kanit', sans-serif;
+            flex-grow: 1;
+        }
+        .selected {
+            background-color: #e8eaf6;
+            border-color: #3f51b5;
+        }
+        .team-selection {
+            padding-left: 20px;
+            border-left: 2px solid #e0e0e0;
+            margin-top: 10px;
+        }
+       
+        /* สไตล์ปุ่ม */
+        button {
+            background-color: #3f51b5; /* สีน้ำเงิน */
+            color: white;
+            padding: 16px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #303f9f;
+        }
+
+
+
+
+        /* --- Modal Styles --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+            padding-top: 60px;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 30px;
+            border: none;
+            width: 90%;
+            max-width: 750px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+            position: relative;
+        }
+        .close-button {
+            color: #aaa;
+            float: right;
+            font-size: 32px;
+            font-weight: bold;
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            transition: color 0.3s;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: #333;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .modal-body {
+            max-height: 70vh;
+            overflow-y: auto;
+            margin-top: 25px;
+            padding-right: 15px;
+            line-height: 1.6;
+        }
+        .modal-body h3 {
+            color: #004a99;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 8px;
+            margin-top: 20px;
+        }
+        .modal-body ul {
+            list-style-type: disc;
+            margin-left: 20px;
+        }
+        .modal-body ul ul {
+            list-style-type: circle;
+            margin-left: 25px;
+        }
+        .modal-footer {
+            margin-top: 30px;
+            text-align: right;
+        }
+
+
+        /* --- New Error Modal Styles --- */
+        #errorModal .modal-content {
+            border-left: 8px solid #e53935; /* สีแดงสำหรับ error */
+        }
+        #errorModal .modal-header {
+            color: #e53935;
+            font-size: 1.8em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        #errorModal .modal-header::before {
+            content: '❌';
+            font-size: 1.5em;
+        }
+        #errorModal .modal-body {
+            color: #555;
+            text-align: center;
+        }
+        #errorModal button {
+            background-color: #e53935;
+            width: auto;
+            float: right;
+            margin-top: 10px;
+        }
+        #errorModal button:hover {
+            background-color: #c62828;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>แบบฟอร์มลงทะเบียน | Registration Form</h1>
+        <p>
+            <a href="view_submissions.php" target="_blank">
+            📄 ดูข้อมูลการลงทะเบียนทั้งหมด (View all registration information)
+            </a>
+        </p>
+        <div id="messageDiv" class="error" style="display:none;"></div>
+        <form id="registrationForm">
+            <section class="section" id="personalInfoSection">
+                <h2>ข้อมูลส่วนบุคคล | Personal Information</h2>
+                <div class="form-group sub-group">
+                    <label>ข้อมูลทั่วไป | General Info</label>
+                    <div class="form-group">
+                        <label for="titleSelect">คำนำหน้า | Title:</label>
+                        <select id="titleSelect" required>
+                            <option value="">--เลือก--</option>
+                            <option value="เด็กชาย(Boy)">เด็กชาย (Boy)</option>
+                            <option value="เด็กหญิง(Girl)">เด็กหญิง (Girl)</option>
+                            <option value="นาย(Mr.)">นาย (Mr.)</option>
+                            <option value="นาง(Mrs.)">นาง (Mrs.)</option>
+                            <option value="นางสาว(Ms.)">นางสาว (Ms.)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="firstNameInput">ชื่อ | First Name:</label>
+                        <input type="text" id="firstNameInput" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastNameInput">นามสกุล | Last Name:</label>
+                        <input type="text" id="lastNameInput" required>
+                    </div>
+                    <div class="form-group">
+                        <label>เพศ | Gender:</label>
+                        <div class="radio-group">
+                            <input type="radio" id="genderMale" name="gender" value="ชาย" required>
+                            <label for="genderMale">ชาย (Male)</label>
+                            <input type="radio" id="genderFemale" name="gender" value="หญิง" required>
+                            <label for="genderFemale">หญิง (Female)</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="dobInput">วันเกิด (ค.ศ.) | Date of Birth (A.D.):</label>
+                        <input type="date" id="dobInput" required>
+                    </div>
+                </div>
+               
+                <div class="form-group sub-group">
+                    <label>สังกัด | Affiliation</label>
+                    <div class="form-group">
+                        <label for="clubNameInput">ชื่อสโมสร/สังกัด | Club Name:</label>
+                        <input type="text" id="clubNameInput" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="teamNameInput">ชื่อทีม | Team Name:</label>
+                        <input type="text" id="teamNameInput" required>
+                    </div>
+                </div>
+
+
+
+
+                <div class="form-group sub-group">
+                    <label>การยืนยันตัวตน (เลือกอย่างใดอย่างหนึ่ง) | Identification (Choose one)</label>
+                    <div class="form-group">
+                        <label for="idCardNoInput">เลขบัตรประชาชน (13 หลัก) | ID Card No. (13 digits):</label>
+                        <input type="text" id="idCardNoInput" placeholder="กรอกเฉพาะตัวเลข" maxlength="13">
+                        <div id="idCardError" class="inline-error" style="display:none;">เลขบัตรประชาชนต้องเป็นตัวเลข 13 หลัก</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="passportNoInput">เลขพาสปอร์ต | Passport No.:</label>
+                        <input type="text" id="passportNoInput">
+                    </div>
+                </div>
+            </section>
+           
+            <section class="section disabled-section" id="roleSelectionSection">
+                <h2>เลือกการลงทะเบียน | Select Your Role</h2>
+                <div class="radio-group">
+                    <input type="radio" id="roleCompetitor" name="role" value="competitor">
+                    <label for="roleCompetitor">นักกีฬา | Competitor</label>
+                    <input type="radio" id="roleCoach" name="role" value="coach">
+                    <label for="roleCoach">ผู้ฝึกสอน | Coach</label>
+                </div>
+            </section>
+
+
+
+
+            <section class="section disabled-section" id="coachSection">
+                <h2>ลงทะเบียนผู้ฝึกสอน | Coach Registration</h2>
+                <p><i>กรุณากรอกข้อมูลเฉพาะกรณีลงทะเบียนเป็นผู้ฝึกสอนเท่านั้น</i></p>
+                <div class="form-group">
+                    <label for="trainerPhoneNumberInput">เบอร์โทรศัพท์ผู้ฝึกสอน | Trainer Phone Number:</label>
+                    <input type="tel" id="trainerPhoneNumberInput" placeholder="0XXXXXXXXX">
+                    <div id="trainerPhoneError" class="inline-error" style="display:none;">เบอร์โทรศัพท์ต้องเป็นตัวเลข 10 หลัก</div>
+                </div>
+                <div class="form-group">
+                    <label for="trainerEmailInput">อีเมลผู้ฝึกสอน | Trainer Email:</label>
+                    <input type="email" id="trainerEmailInput" placeholder="example@email.com">
+                    <div id="trainerEmailError" class="inline-error" style="display:none;">อีเมลต้องมีรูปแบบที่ถูกต้อง</div>
+                </div>
+                <div class="form-group">
+                    <label for="lineIdInput">ID LINE:</label>
+                    <input type="text" id="lineIdInput" placeholder="ID LINE">
+                </div>
+            </section>
+           
+            <section class="section disabled-section" id="competitionScheduleSection">
+                <h2>รายการแข่งขัน | Competition Schedule</h2>
+                <p><i>กรุณาเลือกประเภทการแข่งขันจากรายการด้านล่าง</i></p>
+                <div class="competition-list" id="competitionList">
+                    </div>
+            </section>
+
+
+
+
+            <section class="section disabled-section" id="selectedSummarySection">
+                <h2>รายการที่เลือก | Selected Competitions</h2>
+                <div id="mainSummary" class="summary-list">
+                    <h3>นักกีฬา (ตัวจริง) | Competitor (Main)</h3>
+                    <ul id="mainSummaryList"></ul>
+                </div>
+                <div id="reserveSummary" class="summary-list">
+                    <h3>นักกีฬา (ตัวสำรอง) | Competitor (Reserve)</h3>
+                    <ul id="reserveSummaryList"></ul>
+                </div>
+            </section>
+
+
+
+
+            <button type="submit" id="submitButton">บันทึกข้อมูลทั้งหมด | Save All Data</button>
+        </form>
+    </div>
+
+
+
+
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>ข้อมูลที่ส่งสำเร็จ | Submitted Data</h2>
+            <div id="modalBody" class="modal-body">
+            </div>
+            <div class="modal-footer">
+                <button id="modalCloseBtn" style="background-color: #6c757d;">ปิด | Close</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="errorModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                ข้อผิดพลาด | Error
+            </div>
+            <div id="errorModalBody" class="modal-body">
+                <p>เกิดข้อผิดพลาดในการส่งข้อมูล</p>
+            </div>
+            <div class="modal-footer">
+                <button id="errorModalCloseBtn" type="button">ตกลง | OK</button>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <script>
+        // *** START: โค้ด JavaScript ***
+
+
+
+
+        // --- DOM Elements ---
+        const registrationForm = document.getElementById('registrationForm');
+        const messageDiv = document.getElementById('messageDiv');
+       
+        const titleSelect = document.getElementById('titleSelect');
+        const firstNameInput = document.getElementById('firstNameInput');
+        const lastNameInput = document.getElementById('lastNameInput');
+        const clubNameInput = document.getElementById('clubNameInput');
+        const teamNameInput = document.getElementById('teamNameInput');
+        const dobInput = document.getElementById('dobInput');
+        const idCardNoInput = document.getElementById('idCardNoInput');
+        const passportNoInput = document.getElementById('passportNoInput');
+        const submitButton = document.getElementById('submitButton');
+
+
+
+
+        const idCardError = document.getElementById('idCardError');
+        const trainerPhoneError = document.getElementById('trainerPhoneError');
+        const trainerEmailError = document.getElementById('trainerEmailError');
+
+
+
+
+        const roleSelectionSection = document.getElementById('roleSelectionSection');
+        const roleCompetitorRadio = document.getElementById('roleCompetitor');
+        const roleCoachRadio = document.getElementById('roleCoach');
+
+
+
+
+        const coachSection = document.getElementById('coachSection');
+        const competitionScheduleSection = document.getElementById('competitionScheduleSection');
+        const selectedSummarySection = document.getElementById('selectedSummarySection');
+
+
+
+
+        const trainerPhoneNumberInput = document.getElementById('trainerPhoneNumberInput');
+        const trainerEmailInput = document.getElementById('trainerEmailInput');
+        const lineIdInput = document.getElementById('lineIdInput');
+       
+        const mainSummaryList = document.getElementById('mainSummaryList');
+        const reserveSummaryList = document.getElementById('reserveSummaryList');
+
+
+
+
+        // Modal elements
+        const successModal = document.getElementById('successModal');
+        const closeButton = document.querySelector('.close-button');
+        const modalBody = document.getElementById('modalBody');
+        const modalCloseBtn = document.getElementById('modalCloseBtn');
+       
+        const errorModal = document.getElementById('errorModal');
+        const errorModalBody = document.getElementById('errorModalBody');
+        const errorModalCloseBtn = document.getElementById('errorModalCloseBtn');
+
+
+        // --- Global Variables for Divisions ---
+        let mainDivisions = {};
+        let reserveDivisions = {};
+
+
+
+
+        // --- Competition Data (คุณต้องกำหนดข้อมูลจริงของคุณที่นี่) ---
+        const competitionData = {
+            '2024-11-22': {
+                displayName: 'วันศุกร์ที่ 22 พฤศจิกายน 2567 | Friday, November 22, 2024',
+                divisions: {
+                    'Coverdance Solo': ['Age3-6', 'Age7-12', 'Age12-17', 'Age Above 18'],
+                    'Coverdance Small Group': ['Age3-6', 'Age7-12', 'Age12-17', 'Age Above 18'],
+                    'Coverdance Team': ['Age7-12', 'Age12-17', 'Age Above 18']
+                }
+            },
+            '2024-11-23': {
+                displayName: 'วันเสาร์ที่ 23 พฤศจิกายน 2567 | Saturday, November 23, 2024',
+                divisions: {
+                    'Cheer Dance Double': ['Age3-6', 'Age7-12', 'J2 Age12-15', 'Age12-17', 'Age18-25', 'All Star'],
+                    'Urban Cheer Dance Double': ['Age7-12', 'J2 Age12-15', 'Age12-17', 'Age18-25', 'All Star'],
+                    'Cheer Dance': ['Age3-6', 'Age7-12', 'J2 Age12-15', 'Age12-17', 'Age18-25'],
+                    'Urban Cheer Dance': ['Age7-12', 'J2 Age12-15', 'Age12-17', 'Age18-25']
+                }
+            },
+            '2024-11-24': {
+                displayName: 'วันอาทิตย์ที่ 24 พฤศจิกายน 2567 | Sunday, November 24, 2024',
+                divisions: {
+                    'Individual Solo': ['Age3-6', 'Age7-12', 'Age12-17', 'Age18-25'],
+                    'Cheerleading Double': ['Age18-25', 'All Star'],
+                    'Cheerleading Small Group': ['Age7-12', 'J2 Age12-15', 'Age12-17', 'Age18-25', 'All Star'],
+                    'Cheerleading': ['Age3-6', 'Age7-12', 'J2 Age12-15', 'Age12-17', 'Age18-25', 'All Star']
+                }
+            }
+        };
+
+
+
+
+        // --- Helper Functions ---
+
+
+
+
+        // Function: คำนวณอายุจากวันเกิด
+        function calculateAge(dobString) {
+            if (!dobString) return null;
+            const dob = new Date(dobString);
+            const today = new Date();
+            let age = today.getFullYear() - dob.getFullYear();
+            const m = today.getMonth() - dob.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+                age--;
+            }
+            return age;
+        }
+
+
+
+
+        // Function: ตรวจสอบอายุที่เข้าเกณฑ์สำหรับประเภทการแข่งขัน
+        function isAgeValidForDivision(age, availableAgeRanges) {
+            if (age === null || !availableAgeRanges || availableAgeRanges.length === 0) return false;
+
+
+
+
+            for (const rangeString of availableAgeRanges) {
+                if (rangeString === 'ทั่วไป' || rangeString === 'Open Age') return true; // General category, always valid
+
+
+
+
+                let minAge, maxAge;
+
+
+
+
+                let matchRange = rangeString.match(/(?:Age|J2 Age)(\d+)-(\d+)/);
+                if (matchRange) {
+                    minAge = parseInt(matchRange[1]);
+                    maxAge = parseInt(matchRange[2]);
+                }
+                else if (rangeString.includes('Age Above')) {
+                    minAge = parseInt(rangeString.replace('Age Above ', ''));
+                    maxAge = Infinity;
+                }
+                else if (rangeString === 'All Star') {
+                    minAge = 16;
+                    maxAge = Infinity;
+                }
+                else if (rangeString.match(/(\d+)-(\d+) ปี/)) {
+                    let oldMatch = rangeString.match(/(\d+)-(\d+) ปี/);
+                    minAge = parseInt(oldMatch[1]);
+                    maxAge = parseInt(oldMatch[2]);
+                }
+                else if (rangeString.includes('ปีขึ้นไป')) {
+                    minAge = parseInt(rangeString.split(' ')[0]);
+                    maxAge = Infinity;
+                } else {
+                    continue;
+                }
+
+
+
+
+                if (age >= minAge && age <= maxAge) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+
+
+
+        // Function: ตรวจสอบว่ามีข้อมูลส่วนบุคคลครบถ้วนหรือไม่
+        function hasCompletePersonalInfo() {
+            return titleSelect.value && firstNameInput.value && lastNameInput.value && document.querySelector('input[name="gender"]:checked') && dobInput.value && clubNameInput.value.trim() && teamNameInput.value.trim() && (idCardNoInput.value.trim() || passportNoInput.value.trim());
+        }
+       
+        // Function: ล้างข้อมูลในส่วนผู้ฝึกสอน
+        function clearCoachInputs() {
+            trainerPhoneNumberInput.value = '';
+            trainerEmailInput.value = '';
+            lineIdInput.value = '';
+            trainerPhoneError.style.display = 'none';
+            trainerEmailError.style.display = 'none';
+        }
+
+
+
+
+        // Function: ล้างข้อมูลในส่วนนักกีฬา
+        function clearCompetitionInputs() {
+            mainDivisions = {};
+            reserveDivisions = {};
+            updateSummary();
+            renderCompetitionSchedule(); // Re-render to clear all selections
+        }
+
+
+
+
+        // Function: เปิด/ปิด Section ตามเงื่อนไขและบทบาทที่เลือก
+        function toggleSectionDisablement() {
+            const hasPersonalInfo = hasCompletePersonalInfo();
+            const selectedRole = document.querySelector('input[name="role"]:checked')?.value;
+
+
+
+
+            if (!hasPersonalInfo) {
+                // ถ้าข้อมูลส่วนตัวยังไม่ครบ ให้ปิดทุกส่วน
+                roleSelectionSection.classList.add('disabled-section');
+                coachSection.classList.add('disabled-section');
+                competitionScheduleSection.classList.add('disabled-section');
+                selectedSummarySection.classList.add('disabled-section');
+                return;
+            } else {
+                // ถ้าข้อมูลส่วนตัวครบ ให้เปิดส่วนเลือกบทบาท
+                roleSelectionSection.classList.remove('disabled-section');
+            }
+
+
+
+
+            if (selectedRole === 'coach') {
+                coachSection.classList.remove('disabled-section');
+                competitionScheduleSection.classList.add('disabled-section');
+                selectedSummarySection.classList.add('disabled-section');
+                clearCompetitionInputs();
+            } else if (selectedRole === 'competitor') {
+                coachSection.classList.add('disabled-section');
+                competitionScheduleSection.classList.remove('disabled-section');
+                selectedSummarySection.classList.remove('disabled-section');
+                clearCoachInputs();
+            } else {
+                // ถ้ายังไม่ได้เลือกบทบาท ให้ปิดส่วนผู้ฝึกสอนและนักกีฬาไว้
+                coachSection.classList.add('disabled-section');
+                competitionScheduleSection.classList.add('disabled-section');
+                selectedSummarySection.classList.add('disabled-section');
+            }
+           
+            updateSummary();
+            updateDivisionCheckboxes();
+        }
+
+
+
+
+        // Function: Render divisions (สร้าง HTML สำหรับการเลือกประเภทการแข่งขันและช่วงอายุ)
+        function renderCompetitionSchedule() {
+            const competitionListContainer = document.getElementById('competitionList');
+            competitionListContainer.innerHTML = '';
+            const age = calculateAge(dobInput.value);
+
+
+
+
+            for (const date in competitionData) {
+                const dayData = competitionData[date];
+                const dayDiv = document.createElement('div');
+                dayDiv.classList.add('competition-day');
+               
+                let divisionCardsHTML = '';
+                for (const divisionName in dayData.divisions) {
+                    const ages = dayData.divisions[divisionName];
+                    const agesDisplay = ages.join(', ');
+                   
+                    const isSelectedInMain = mainDivisions[date] && mainDivisions[date][divisionName] !== undefined;
+                    const isSelectedInReserve = reserveDivisions[date] && reserveDivisions[date][divisionName] !== undefined;
+                    const isAgeValid = ages.some(range => isAgeValidForDivision(age, [range]));
+                    const isDisabled = !isAgeValid;
+                   
+                    let selectOptions = '';
+                    let hasAgeOptions = false;
+                    ages.forEach(ageRange => {
+                        if (isAgeValidForDivision(age, [ageRange])) {
+                            hasAgeOptions = true;
+                            const mainSelected = isSelectedInMain && mainDivisions[date][divisionName]?.age === ageRange ? 'selected' : '';
+                            const reserveSelected = isSelectedInReserve && reserveDivisions[date][divisionName]?.age === ageRange ? 'selected' : '';
+                            selectOptions += `<option value="${ageRange}" ${mainSelected} ${reserveSelected}>${ageRange}</option>`;
+                        }
+                    });
+
+
+
+
+                    let ageSelectHtml = '';
+                    if (ages.length === 1 && (ages[0] === 'ทั่วไป' || ages[0] === 'Open Age')) {
+                         ageSelectHtml = `<span>Open Age</span>`;
+                    } else if (hasAgeOptions) {
+                        ageSelectHtml = `
+                            <select class="age-select" data-day="${date}" data-division="${divisionName}" ${!isSelectedInMain && !isSelectedInReserve ? 'disabled' : ''}>
+                                <option value="">เลือกช่วงอายุ | Select Age Range</option>
+                                ${selectOptions}
+                            </select>
+                        `;
+                    } else {
+                        ageSelectHtml = `<span>ไม่พบช่วงอายุที่ตรงกัน | No matching age range found</span>`;
+                    }
+
+
+
+
+                    const isTeamASelectedInMain = isSelectedInMain && mainDivisions[date][divisionName]?.teams.includes('A') ? 'checked' : '';
+                    const isTeamBSelectedInMain = isSelectedInMain && mainDivisions[date][divisionName]?.teams.includes('B') ? 'checked' : '';
+                    const isTeamASelectedInReserve = isSelectedInReserve && reserveDivisions[date][divisionName]?.teams.includes('A') ? 'checked' : '';
+                    const isTeamBSelectedInReserve = isSelectedInReserve && reserveDivisions[date][divisionName]?.teams.includes('B') ? 'checked' : '';
+
+
+
+
+                    divisionCardsHTML += `
+                        <div class="division-card ${isSelectedInMain || isSelectedInReserve ? 'selected' : ''}" data-day="${date}" data-division="${divisionName}">
+                            <h4>${divisionName}</h4>
+                            <p>${agesDisplay}</p>
+                            <div class="selection-controls">
+                                <div>
+                                    <label>
+                                        <input type="checkbox" class="main-checkbox" data-day="${date}" data-division="${divisionName}" ${isSelectedInMain ? 'checked' : ''} ${isDisabled || isSelectedInReserve ? 'disabled' : ''}>
+                                        ตัวจริง | Main
+                                    </label>
+                                </div>
+                                <div class="team-selection">
+                                    <p class="description">(สำหรับสโมสรที่มีมากกว่าหนึ่งทีมในประเภทเดียวกัน) | (For clubs with more than one team in the same division)</p>
+                                    <label>
+                                        <input type="checkbox" class="main-team-a-checkbox" data-day="${date}" data-division="${divisionName}" ${isTeamASelectedInMain ? 'checked' : ''} ${!isSelectedInMain ? 'disabled' : ''}>
+                                        Team A
+                                    </label>
+                                    <label>
+                                        <input type="checkbox" class="main-team-b-checkbox" data-day="${date}" data-division="${divisionName}" ${isTeamBSelectedInMain ? 'checked' : ''} ${!isSelectedInMain ? 'disabled' : ''}>
+                                        Team B
+                                    </label>
+                                </div>
+                                <div>
+                                    <label>
+                                        <input type="checkbox" class="reserve-checkbox" data-day="${date}" data-division="${divisionName}" ${isSelectedInReserve ? 'checked' : ''} ${isDisabled || isSelectedInMain ? 'disabled' : ''}>
+                                        ตัวสำรอง | Reserve
+                                    </label>
+                                </div>
+                                <div class="team-selection">
+                                    <p class="description">(สำหรับสโมสรที่มีมากกว่าหนึ่งทีมในประเภทเดียวกัน) | (For clubs with more than one team in the same division)</p>
+                                    <label>
+                                        <input type="checkbox" class="reserve-team-a-checkbox" data-day="${date}" data-division="${divisionName}" ${isTeamASelectedInReserve ? 'checked' : ''} ${!isSelectedInReserve ? 'disabled' : ''}>
+                                        Team A
+                                    </label>
+                                    <label>
+                                        <input type="checkbox" class="reserve-team-b-checkbox" data-day="${date}" data-division="${divisionName}" ${isTeamBSelectedInReserve ? 'checked' : ''} ${!isSelectedInReserve ? 'disabled' : ''}>
+                                        Team B
+                                    </label>
+                                </div>
+                                ${ageSelectHtml ? `<div>${ageSelectHtml}</div>` : ''}
+                            </div>
+                        </div>
+                    `;
+                }
+
+
+
+
+                dayDiv.innerHTML = `
+                    <h3>${dayData.displayName}</h3>
+                    <div class="division-grid">
+                        ${divisionCardsHTML}
+                    </div>
+                `;
+                competitionListContainer.appendChild(dayDiv);
+            }
+
+
+
+
+            setupCardListeners();
+        }
+
+
+
+
+        function setupCardListeners() {
+            document.querySelectorAll('.division-card').forEach(card => {
+                const day = card.dataset.day;
+                const division = card.dataset.division;
+
+
+
+
+                const mainCheckbox = card.querySelector('.main-checkbox');
+                const reserveCheckbox = card.querySelector('.reserve-checkbox');
+                const mainTeamACheckbox = card.querySelector('.main-team-a-checkbox');
+                const mainTeamBCheckbox = card.querySelector('.main-team-b-checkbox');
+                const reserveTeamACheckbox = card.querySelector('.reserve-team-a-checkbox');
+                const reserveTeamBCheckbox = card.querySelector('.reserve-team-b-checkbox');
+                const ageSelect = card.querySelector('.age-select');
+
+
+
+
+                const updateCardState = () => {
+                    const isSelectedInMain = mainCheckbox.checked;
+                    const isSelectedInReserve = reserveCheckbox.checked;
+                   
+                    if (isSelectedInMain || isSelectedInReserve) {
+                        card.classList.add('selected');
+                        if (ageSelect) ageSelect.disabled = false;
+                    } else {
+                        card.classList.remove('selected');
+                        if (ageSelect) ageSelect.disabled = true;
+                    }
+                   
+                    if (mainCheckbox) mainCheckbox.disabled = isSelectedInReserve;
+                    if (reserveCheckbox) reserveCheckbox.disabled = isSelectedInMain;
+
+
+
+
+                    if (mainTeamACheckbox) mainTeamACheckbox.disabled = !isSelectedInMain;
+                    if (mainTeamBCheckbox) mainTeamBCheckbox.disabled = !isSelectedInMain;
+                    if (reserveTeamACheckbox) reserveTeamACheckbox.disabled = !isSelectedInReserve;
+                    if (reserveTeamBCheckbox) reserveTeamBCheckbox.disabled = !isSelectedInReserve;
+                   
+                    // Update mainDivisions and reserveDivisions objects
+                    if (isSelectedInMain) {
+                        if (!mainDivisions[day]) mainDivisions[day] = {};
+                        const selectedTeams = [];
+                        if (mainTeamACheckbox && mainTeamACheckbox.checked) selectedTeams.push('A');
+                        if (mainTeamBCheckbox && mainTeamBCheckbox.checked) selectedTeams.push('B');
+                        mainDivisions[day][division] = {
+                            age: ageSelect ? ageSelect.value : 'Open Age',
+                            teams: selectedTeams
+                        };
+                        if (reserveDivisions[day]) delete reserveDivisions[day][division];
+                    } else {
+                        if (mainDivisions[day]) delete mainDivisions[day][division];
+                    }
+
+
+
+
+                    if (isSelectedInReserve) {
+                        if (!reserveDivisions[day]) reserveDivisions[day] = {};
+                        const selectedTeams = [];
+                        if (reserveTeamACheckbox && reserveTeamACheckbox.checked) selectedTeams.push('A');
+                        if (reserveTeamBCheckbox && reserveTeamBCheckbox.checked) selectedTeams.push('B');
+                        reserveDivisions[day][division] = {
+                            age: ageSelect ? ageSelect.value : 'Open Age',
+                            teams: selectedTeams
+                        };
+                        if (mainDivisions[day]) delete mainDivisions[day][division];
+                    } else {
+                        if (reserveDivisions[day]) delete reserveDivisions[day][division];
+                    }
+
+
+
+
+                    // Remove empty date keys
+                    if (mainDivisions[day] && Object.keys(mainDivisions[day]).length === 0) delete mainDivisions[day];
+                    if (reserveDivisions[day] && Object.keys(reserveDivisions[day]).length === 0) delete reserveDivisions[day];
+
+
+
+
+                    updateSummary();
+                    // Don't call toggleSectionDisablement here to prevent re-rendering the whole schedule which would clear selections.
+                    // The main input listeners handle the section disabling.
+                };
+
+
+
+
+                mainCheckbox?.addEventListener('change', () => {
+                    if (mainCheckbox.checked) {
+                        reserveCheckbox.checked = false;
+                    }
+                    updateCardState();
+                });
+               
+                reserveCheckbox?.addEventListener('change', () => {
+                    if (reserveCheckbox.checked) {
+                        mainCheckbox.checked = false;
+                    }
+                    updateCardState();
+                });
+               
+                mainTeamACheckbox?.addEventListener('change', updateCardState);
+                mainTeamBCheckbox?.addEventListener('change', updateCardState);
+                reserveTeamACheckbox?.addEventListener('change', updateCardState);
+                reserveTeamBCheckbox?.addEventListener('change', updateCardState);
+               
+                ageSelect?.addEventListener('change', updateCardState);
+            });
+        }
+       
+        function updateSummary() {
+            let mainHtml = '';
+            if (Object.keys(mainDivisions).length === 0) {
+                mainHtml = '<li class="no-selection">ยังไม่ได้เลือกรายการแข่งขัน | No competition selected yet.</li>';
+            } else {
+                Object.keys(mainDivisions).sort().forEach(date => {
+                    const dayDisplayName = competitionData[date] ? competitionData[date].displayName : date;
+                    const divisionsForDay = mainDivisions[date];
+                    if (Object.keys(divisionsForDay).length > 0) {
+                        mainHtml += `<li><strong>${dayDisplayName}:</strong>`;
+                        mainHtml += `<ul>`;
+                        Object.keys(divisionsForDay).sort((a, b) => a.localeCompare(b)).forEach(divType => {
+                            const divisionData = divisionsForDay[divType];
+                            const teams = divisionData.teams.length > 0 ? ` (ทีม: ${divisionData.teams.join(', ')})` : '';
+                            mainHtml += `<li>- ${divType} (ช่วงอายุ: ${divisionData.age || 'ยังไม่ได้ระบุ'})${teams}</li>`;
+                        });
+                        mainHtml += `</ul></li>`;
+                    }
+                });
+            }
+            mainSummaryList.innerHTML = mainHtml;
+
+
+
+
+            let reserveHtml = '';
+            if (Object.keys(reserveDivisions).length === 0) {
+                reserveHtml = '<li class="no-selection">ยังไม่ได้เลือกรายการแข่งขัน | No competition selected yet.</li>';
+            } else {
+                Object.keys(reserveDivisions).sort().forEach(date => {
+                    const dayDisplayName = competitionData[date] ? competitionData[date].displayName : date;
+                    const divisionsForDay = reserveDivisions[date];
+                    if (Object.keys(divisionsForDay).length > 0) {
+                        reserveHtml += `<li><strong>${dayDisplayName}:</strong>`;
+                        reserveHtml += `<ul>`;
+                        Object.keys(divisionsForDay).sort((a, b) => a.localeCompare(b)).forEach(divType => {
+                            const divisionData = divisionsForDay[divType];
+                            const teams = divisionData.teams.length > 0 ? ` (ทีม: ${divisionData.teams.join(', ')})` : '';
+                            reserveHtml += `<li>- ${divType} (ช่วงอายุ: ${divisionData.age || 'ยังไม่ได้ระบุ'})${teams}</li>`;
+                        });
+                        reserveHtml += `</ul></li>`;
+                    }
+                });
+            }
+            reserveSummaryList.innerHTML = reserveHtml;
+        }
+
+
+
+
+        // Function to update disabled state of checkboxes based on selections in the other section
+        function updateDivisionCheckboxes() {
+            const allCards = document.querySelectorAll('.division-card');
+            allCards.forEach(card => {
+                const day = card.dataset.day;
+                const division = card.dataset.division;
+                const mainCheckbox = card.querySelector('.main-checkbox');
+                const reserveCheckbox = card.querySelector('.reserve-checkbox');
+                const mainTeamACheckbox = card.querySelector('.main-team-a-checkbox');
+                const mainTeamBCheckbox = card.querySelector('.main-team-b-checkbox');
+                const reserveTeamACheckbox = card.querySelector('.reserve-team-a-checkbox');
+                const reserveTeamBCheckbox = card.querySelector('.reserve-team-b-checkbox');
+                const ageSelect = card.querySelector('.age-select');
+
+
+
+
+                const isSelectedInMain = mainDivisions[day] && mainDivisions[day][division] !== undefined;
+                const isSelectedInReserve = reserveDivisions[day] && reserveDivisions[day][division] !== undefined;
+
+
+
+
+                const age = calculateAge(dobInput.value);
+                const availableAgeRanges = competitionData[day].divisions[division];
+                const isAgeValid = availableAgeRanges.some(range => isAgeValidForDivision(age, [range]));
+
+
+
+
+                if(mainCheckbox) mainCheckbox.disabled = isSelectedInReserve || !isAgeValid;
+                if(reserveCheckbox) reserveCheckbox.disabled = isSelectedInMain || !isAgeValid;
+               
+                if (mainTeamACheckbox) mainTeamACheckbox.disabled = !isSelectedInMain;
+                if (mainTeamBCheckbox) mainTeamBCheckbox.disabled = !isSelectedInMain;
+                if (reserveTeamACheckbox) reserveTeamACheckbox.disabled = !isSelectedInReserve;
+                if (reserveTeamBCheckbox) reserveTeamBCheckbox.disabled = !isSelectedInReserve;
+
+
+
+
+                card.classList.toggle('selected', isSelectedInMain || isSelectedInReserve);
+                if (ageSelect) ageSelect.disabled = !(isSelectedInMain || isSelectedInReserve);
+               
+                if (isSelectedInMain && ageSelect) {
+                    ageSelect.value = mainDivisions[day][division]?.age || '';
+                    if (mainTeamACheckbox) mainTeamACheckbox.checked = mainDivisions[day][division]?.teams.includes('A');
+                    if (mainTeamBCheckbox) mainTeamBCheckbox.checked = mainDivisions[day][division]?.teams.includes('B');
+                } else if (isSelectedInReserve && ageSelect) {
+                    ageSelect.value = reserveDivisions[day][division]?.age || '';
+                    if (reserveTeamACheckbox) reserveTeamACheckbox.checked = reserveDivisions[day][division]?.teams.includes('A');
+                    if (reserveTeamBCheckbox) reserveTeamBCheckbox.checked = reserveDivisions[day][division]?.teams.includes('B');
+                } else if(ageSelect) {
+                    ageSelect.value = '';
+                }
+            });
+        }
+       
+        // Function to display submitted data in the modal
+        function displaySubmittedDataInModal(formData, submissionUid) {
+            let htmlContent = '';
+
+
+
+
+            // Personal Information
+            htmlContent += '<h3>ข้อมูลส่วนบุคคล | Personal Information</h3>';
+            htmlContent += '<ul>';
+            htmlContent += `<li><strong>คำนำหน้า: | Title:</strong> ${formData.personalInfo.title}</li>`;
+            htmlContent += `<li><strong>ชื่อจริง: | First Name:</strong> ${formData.personalInfo.firstName}</li>`;
+            htmlContent += `<li><strong>นามสกุล: | Last Name:</strong> ${formData.personalInfo.lastName}</li>`;
+            htmlContent += `<li><strong>ชื่อสโมสร: | Club Name:</strong> ${formData.personalInfo.clubName || '-'}</li>`;
+            htmlContent += `<li><strong>ชื่อทีม: | Team Name:</strong> ${formData.personalInfo.teamName || '-'}</li>`;
+            htmlContent += `<li><strong>เพศ: | Gender:</strong> ${formData.personalInfo.gender}</li>`;
+            htmlContent += `<li><strong>วันเกิด: | Date of Birth:</strong> ${formData.personalInfo.dob}</li>`;
+            htmlContent += `<li><strong>เลขบัตรประชาชน: | ID Card No.:</strong> ${formData.personalInfo.idCardNo || '-'}</li>`;
+            htmlContent += `<li><strong>เลขที่หนังสือเดินทาง: | Passport No.:</strong> ${formData.personalInfo.passportNo || '-'}</li>`;
+            htmlContent += `<li><strong>บทบาท: | Role:</strong> ${formData.role === 'coach' ? 'ผู้ฝึกสอน(Coach)' : 'นักกีฬา(Competitor)'}</li>`;
+            htmlContent += '</ul>';
+
+
+
+
+            // Registrations
+            htmlContent += '<h3>ข้อมูลการลงทะเบียน | Registrations</h3>';
+            if (formData.registrations.length === 0) {
+                htmlContent += '<p>ไม่มีข้อมูลการลงทะเบียนเพิ่มเติม</p>';
+            } else {
+                formData.registrations.forEach((reg, index) => {
+                    htmlContent += `<h4>${index + 1}. บทบาท: | Role:${reg.role}</h4>`;
+                    htmlContent += '<ul>';
+                    if (formData.role === 'coach') {
+                        htmlContent += `<li><strong>เบอร์โทรศัพท์ | Phone Number:</strong> ${reg.trainerPhoneNumber || '-'}</li>`;
+                        htmlContent += `<li><strong>อีเมล | Email:</strong> ${reg.trainerEmail || '-'}</li>`;
+                        htmlContent += `<li><strong>ID LINE:</strong> ${reg.lineId || '-'}</li>`;
+                    } else { // Competitor (Main or Reserve)
+                        const teams = reg.teams?.length > 0 ? ` (ทีม: ${reg.teams.join(', ')})` : '';
+                        htmlContent += `<li><strong>วันที่แข่งขัน: | Date:</strong> ${competitionData[reg.competitionDate]?.displayName || reg.competitionDate || '-'}</li>`;
+                        htmlContent += `<li><strong>ประเภทการแข่งขัน: | Competition Type:</strong> ${reg.divisionType || '-'}</li>`;
+                        htmlContent += `<li><strong>ช่วงอายุ: | Age Range:</strong> ${reg.divisionAge || '-'}${teams}</li>`;
+                    }
+                    htmlContent += '</ul>';
+                });
+            }
+            htmlContent += `<h3>Submission ID: ${submissionUid}</h3>`;
+            modalBody.innerHTML = htmlContent;
+            successModal.style.display = 'block';
+        }
+       
+        // Function to display error messages in a modal
+        function displayErrorInModal(message) {
+            errorModalBody.innerHTML = `<p>${message}</p>`;
+            errorModal.style.display = 'block';
+        }
+
+
+
+
+        // Function to handle ID/Passport field interaction
+        function handleIdFieldInteraction() {
+            if (idCardNoInput.value.trim() !== '') {
+                passportNoInput.value = '';
+                passportNoInput.setAttribute('disabled', 'disabled');
+                passportNoInput.classList.add('disabled-field');
+            } else if (passportNoInput.value.trim() !== '') {
+                idCardNoInput.value = '';
+                idCardNoInput.setAttribute('disabled', 'disabled');
+                idCardNoInput.classList.add('disabled-field');
+            } else {
+                idCardNoInput.removeAttribute('disabled');
+                idCardNoInput.classList.remove('disabled-field');
+                passportNoInput.removeAttribute('disabled');
+                passportNoInput.classList.remove('disabled-field');
+            }
+            toggleSectionDisablement();
+        }
+
+
+
+
+        // --- Event Listeners Setup ---
+        const setupAllInputListeners = () => {
+            const personalInfoInputs = [
+                titleSelect,
+                firstNameInput,
+                lastNameInput,
+                clubNameInput,
+                teamNameInput,
+                dobInput,
+                ...document.querySelectorAll('input[name="gender"]')
+            ];
+           
+            personalInfoInputs.forEach(input => {
+                input.addEventListener('change', toggleSectionDisablement);
+                input.addEventListener('input', toggleSectionDisablement);
+            });
+           
+            idCardNoInput.addEventListener('input', () => {
+                idCardError.style.display = 'none';
+                handleIdFieldInteraction();
+            });
+            passportNoInput.addEventListener('input', handleIdFieldInteraction);
+
+
+
+
+            trainerPhoneNumberInput.addEventListener('input', () => trainerPhoneError.style.display = 'none');
+            trainerEmailInput.addEventListener('input', () => trainerEmailError.style.display = 'none');
+
+
+
+
+            roleCompetitorRadio.addEventListener('change', toggleSectionDisablement);
+            roleCoachRadio.addEventListener('change', toggleSectionDisablement);
+           
+            dobInput.addEventListener('change', () => {
+                renderCompetitionSchedule();
+                toggleSectionDisablement();
+            });
+        };
+
+
+
+
+        // --- Initial Load Logic (Always new submission) ---
+        renderCompetitionSchedule();
+        setupAllInputListeners();
+        toggleSectionDisablement();
+        submitButton.textContent = "บันทึกข้อมูลทั้งหมด | Save All Data";
+
+
+
+
+
+
+
+
+        // --- Form Submission Logic ---
+        registrationForm.addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+
+
+
+            messageDiv.style.display = 'none';
+            idCardError.style.display = 'none';
+            trainerPhoneError.style.display = 'none';
+            trainerEmailError.style.display = 'none';
+
+
+
+
+            const title = titleSelect.value;
+            const firstName = firstNameInput.value;
+            const lastName = lastNameInput.value;
+            const clubName = clubNameInput.value.trim();
+            const teamName = teamNameInput.value.trim();
+            const gender = document.querySelector('input[name="gender"]:checked')?.value || '';
+            const dob = dobInput.value;
+            const idCardNo = idCardNoInput.value.trim();
+            const passportNo = passportNoInput.value.trim();
+            const selectedRole = document.querySelector('input[name="role"]:checked')?.value;
+           
+            if (!hasCompletePersonalInfo() || !selectedRole) {
+                displayErrorInModal('กรุณากรอกข้อมูลส่วนบุคคลให้ครบถ้วนและเลือกบทบาทการลงทะเบียน | Please fill in all personal information and select a registration role.');
+                return;
+            }
+           
+            if (idCardNo && !/^\d{13}$/.test(idCardNo)) {
+                idCardError.style.display = 'block';
+                displayErrorInModal('เลขบัตรประชาชนต้องเป็นตัวเลข 13 หลัก | ID Card number must be 13 digits.');
+                return;
+            }
+           
+            const finalRegistrations = [];
+           
+            if (selectedRole === 'coach') {
+                const trainerPhoneNumber = trainerPhoneNumberInput.value.trim();
+                const trainerEmail = trainerEmailInput.value.trim();
+                const lineId = lineIdInput.value.trim();
+               
+                if (!trainerPhoneNumber && !trainerEmail && !lineId) {
+                    displayErrorInModal('กรุณากรอกข้อมูลผู้ฝึกสอนอย่างน้อย 1 ช่อง | Please fill in at least one field for Coach Registration.');
+                    return;
+                }
+                if (trainerPhoneNumber && !/^\d{10}$/.test(trainerPhoneNumber)) {
+                    trainerPhoneError.style.display = 'block';
+                    displayErrorInModal(`เบอร์โทรศัพท์ผู้ฝึกสอนต้องเป็นตัวเลข 10 หลัก | Trainer phone number must be 10 digits.`);
+                    return;
+                }
+                if (trainerEmail && !/^[\w.-]+@([\w-]+\.)+[\w-]{2,4}$/.test(trainerEmail)) {
+                    trainerEmailError.style.display = 'block';
+                    displayErrorInModal(`อีเมลผู้ฝึกสอนต้องมีรูปแบบที่ถูกต้อง | Trainer email must be in a valid format.`);
+                    return;
+                }
+                finalRegistrations.push({
+                    role: 'ผู้ฝึกสอน(Coach)',
+                    trainerPhoneNumber,
+                    trainerEmail,
+                    lineId,
+                    competitionDate: null,
+                    divisionType: null,
+                    divisionAge: null,
+                    teams: []
+                });
+            } else if (selectedRole === 'competitor') {
+                const age = calculateAge(dob);
+                let selectedCount = 0;
+
+
+
+
+                for (const date in mainDivisions) {
+                    for (const divType in mainDivisions[date]) {
+                        const divisionData = mainDivisions[date][divType];
+                        const divisionAge = divisionData.age;
+                        const teams = divisionData.teams;
+                        const availableAgeRanges = competitionData[date].divisions[divType];
+
+
+
+
+                        if (dob && !isAgeValidForDivision(age, availableAgeRanges)) {
+                            displayErrorInModal(`ผู้สมัครอายุไม่ตรงตามช่วงที่กำหนดสำหรับประเภทการแข่งขันที่เลือกในบทบาทตัวจริง | Registrant's age does not match the required range for selected competition types for Main Competitor role.`);
+                            return;
+                        }
+                        if (!divisionAge || divisionAge === '') {
+                            displayErrorInModal(`กรุณาเลือกช่วงอายุให้ครบถ้วนสำหรับทุกประเภทการแข่งขันที่เลือกในบทบาทตัวจริง | Please select age range for all selected competition types for Main Competitor role.`);
+                            return;
+                        }
+                        finalRegistrations.push({
+                            competitionDate: date,
+                            role: 'ตัวจริง(Main)',
+                            trainerPhoneNumber: null,
+                            trainerEmail: null,
+                            lineId: null,
+                            divisionType: divType,
+                            divisionAge: divisionAge,
+                            teams: teams
+                        });
+                        selectedCount++;
+                    }
+                }
+
+
+
+
+                for (const date in reserveDivisions) {
+                    for (const divType in reserveDivisions[date]) {
+                        const divisionData = reserveDivisions[date][divType];
+                        const divisionAge = divisionData.age;
+                        const teams = divisionData.teams;
+                        const availableAgeRanges = competitionData[date].divisions[divType];
+
+
+
+
+                        if (dob && !isAgeValidForDivision(age, availableAgeRanges)) {
+                            displayErrorInModal(`ผู้สมัครอายุไม่ตรงตามช่วงที่กำหนดสำหรับประเภทการแข่งขันที่เลือกในบทบาทตัวสำรอง | Registrant's age does not match the required range for selected competition types for Reserve Competitor role.`);
+                            return;
+                        }
+                        if (!divisionAge || divisionAge === '') {
+                            displayErrorInModal(`กรุณาเลือกช่วงอายุให้ครบถ้วนสำหรับทุกประเภทการแข่งขันที่เลือกในบทบาทตัวสำรอง | Please select age range for all selected competition types for Reserve Competitor role.`);
+                            return;
+                        }
+                        finalRegistrations.push({
+                            competitionDate: date,
+                            role: 'ตัวสำรอง(Reserve)',
+                            trainerPhoneNumber: null,
+                            trainerEmail: null,
+                            lineId: null,
+                            divisionType: divType,
+                            divisionAge: divisionAge,
+                            teams: teams
+                        });
+                        selectedCount++;
+                    }
+                }
+               
+                if (selectedCount === 0) {
+                    displayErrorInModal('กรุณาเลือกรายการแข่งขันอย่างน้อย 1 รายการ | Please select at least one competition.');
+                    return;
+                }
+            }
+
+
+
+
+
+
+
+
+            const formData = {
+                personalInfo: {
+                    title,
+                    firstName,
+                    lastName,
+                    clubName,
+                    teamName,
+                    gender,
+                    dob,
+                    idCardNo,
+                    passportNo
+                },
+                role: selectedRole,
+                registrations: finalRegistrations,
+            };
+
+
+
+
+            try {
+                const response = await fetch('save_registration_v2.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+
+
+
+                const result = await response.json();
+
+
+
+
+                messageDiv.style.display = 'none';
+                if (response.ok && result.status === 'success') {
+                    messageDiv.className = 'success';
+                    messageDiv.textContent = result.message;
+                    messageDiv.textContent += ` (Submission ID: ${result.submission_uid})`;
+                   
+                    displaySubmittedDataInModal(formData, result.submission_uid);
+
+
+
+
+                } else {
+                    messageDiv.className = 'error';
+                    messageDiv.textContent = result.message || 'เกิดข้อผิดพลาดในการบันทึกข้อมูล | An error occurred while saving data.';
+                    displayErrorInModal(result.message || 'เกิดข้อผิดพลาดในการบันทึกข้อมูล | An error occurred while saving data.');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                messageDiv.style.display = 'block';
+                messageDiv.className = 'error';
+                messageDiv.textContent = 'ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้ กรุณาลองใหม่อีกครั้ง | Could not connect to the server. Please try again.';
+                displayErrorInModal('ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้ กรุณาลองใหม่อีกครั้ง | Could not connect to the server. Please try again.');
+            }
+        });
+
+
+
+
+        closeButton.addEventListener('click', () => {
+            successModal.style.display = 'none';
+        });
+
+
+
+
+        modalCloseBtn.addEventListener('click', () => {
+            successModal.style.display = 'none';
+        });
+
+
+
+
+        window.addEventListener('click', (event) => {
+            if (event.target == successModal) {
+                successModal.style.display = 'none';
+            }
+            if (event.target == errorModal) {
+                errorModal.style.display = 'none';
+            }
+        });
+       
+        errorModalCloseBtn.addEventListener('click', () => {
+            errorModal.style.display = 'none';
+        });
+
+
+
+
+        // *** END: โค้ด JavaScript ***
+    </script>
+</body>
+</html>
+
